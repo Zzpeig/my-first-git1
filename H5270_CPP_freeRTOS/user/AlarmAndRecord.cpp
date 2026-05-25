@@ -57,19 +57,19 @@ void AlarmAndRecord::Init(ModuleManage &rgmodulemange)
     m_pwflag = &rgmodulemange.wflag;
 
     static WarnCtrl gWarnCtrlList[] = {
-        // µÚÒ»±È½ÏÖµ´óÓÚµÚ¶þ±È½ÏÖµÊ±£¬´¥·¢¸æ¾¯¶¯×÷
-        //  µÚÒ»±È½ÏÖµ                                                            µÚ¶þ±È½ÏÖµ               ÐòºÅ  ¸æ¾¯×´Ì¬  Éè±¸ÀàÐÍ    ¸æ¾¯ÀàÐÍ   ¸æ¾¯ºÅ         ÊäÈëÀàÐÍ
-        (u16 *)&(*rgmodulemange.ppAcdata)->st_Ua, &(*rgmodulemange.ppsysPara)->gInOverVLimit, 0, 0, DEV_AC, AC_V_H, 1, /*AÏà*/ 1, /*ÊÐµç  0*/
-        (u16 *)&(*rgmodulemange.ppAcdata)->st_Ub, &(*rgmodulemange.ppsysPara)->gInOverVLimit, 0, 0, DEV_AC, AC_V_H, 2, /*BÏà*/ 1, /*ÊÐµç  1*/
-        (u16 *)&(*rgmodulemange.ppAcdata)->st_Uc, &(*rgmodulemange.ppsysPara)->gInOverVLimit, 0, 0, DEV_AC, AC_V_H, 3, /*CÏà*/ 1, /*ÊÐµç  2*/
-        &(*rgmodulemange.ppsysPara)->gInOwrVLimit, (u16 *)&(*rgmodulemange.ppAcdata)->st_Ua, 0, 0, DEV_AC, AC_V_L, 1, /*AÏà*/ 1,  /*ÊÐµç  3*/
-        &(*rgmodulemange.ppsysPara)->gInOwrVLimit, (u16 *)&(*rgmodulemange.ppAcdata)->st_Ub, 0, 0, DEV_AC, AC_V_L, 2, /*BÏà*/ 1,  /*ÊÐµç  4*/
-        &(*rgmodulemange.ppsysPara)->gInOwrVLimit, (u16 *)&(*rgmodulemange.ppAcdata)->st_Uc, 0, 0, DEV_AC, AC_V_L, 3, /*CÏà*/ 1,  /*ÊÐµç  5*/
-        &(*rgmodulemange.ppAcdata)->st_Ia, &(*rgmodulemange.ppsysPara)->gInOverILimit, 0, 0, DEV_AC, AC_I_H, 1, /*AÏà*/ 1,        /*ÊÐµç  6*/
-        &(*rgmodulemange.ppAcdata)->st_Ib, &(*rgmodulemange.ppsysPara)->gInOverILimit, 0, 0, DEV_AC, AC_I_H, 2, /*BÏà*/ 1,        /*ÊÐµç  7*/
-        &(*rgmodulemange.ppAcdata)->st_Ic, &(*rgmodulemange.ppsysPara)->gInOverILimit, 0, 0, DEV_AC, AC_I_H, 3, /*CÏà*/ 1,        /*ÊÐµç  8*/
-        &(*rgmodulemange.ppAcdata)->st_Frq, &(*rgmodulemange.ppsysPara)->gOverFLimit, 0, 0, DEV_AC, AC_F_H, 0, /*   */ 1,         /*ÊÐµç  9*/
-        &(*rgmodulemange.ppsysPara)->gOwrFLimit, &(*rgmodulemange.ppAcdata)->st_Frq, 0, 0, DEV_AC, AC_F_L, 0, /*   */ 1,          /*ÊÐµç 10*/
+        // ï¿½ï¿½Ò»ï¿½È½ï¿½Öµï¿½ï¿½ï¿½ÚµÚ¶ï¿½ï¿½È½ï¿½ÖµÊ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½æ¾¯ï¿½ï¿½ï¿½ï¿½
+        //  ï¿½ï¿½Ò»ï¿½È½ï¿½Öµ                                                            ï¿½Ú¶ï¿½ï¿½È½ï¿½Öµ               ï¿½ï¿½ï¿½  ï¿½æ¾¯×´Ì¬  ï¿½è±¸ï¿½ï¿½ï¿½ï¿½    ï¿½æ¾¯ï¿½ï¿½ï¿½ï¿½   ï¿½æ¾¯ï¿½ï¿½         ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        (u16 *)&(*rgmodulemange.ppAcdata)->st_Ua, &(*rgmodulemange.ppsysPara)->gInOverVLimit, 0, 0, DEV_AC, AC_V_H, 1, /*Aï¿½ï¿½*/ 1, /*ï¿½Ðµï¿½  0*/
+        (u16 *)&(*rgmodulemange.ppAcdata)->st_Ub, &(*rgmodulemange.ppsysPara)->gInOverVLimit, 0, 0, DEV_AC, AC_V_H, 2, /*Bï¿½ï¿½*/ 1, /*ï¿½Ðµï¿½  1*/
+        (u16 *)&(*rgmodulemange.ppAcdata)->st_Uc, &(*rgmodulemange.ppsysPara)->gInOverVLimit, 0, 0, DEV_AC, AC_V_H, 3, /*Cï¿½ï¿½*/ 1, /*ï¿½Ðµï¿½  2*/
+        &(*rgmodulemange.ppsysPara)->gInOwrVLimit, (u16 *)&(*rgmodulemange.ppAcdata)->st_Ua, 0, 0, DEV_AC, AC_V_L, 1, /*Aï¿½ï¿½*/ 1,  /*ï¿½Ðµï¿½  3*/
+        &(*rgmodulemange.ppsysPara)->gInOwrVLimit, (u16 *)&(*rgmodulemange.ppAcdata)->st_Ub, 0, 0, DEV_AC, AC_V_L, 2, /*Bï¿½ï¿½*/ 1,  /*ï¿½Ðµï¿½  4*/
+        &(*rgmodulemange.ppsysPara)->gInOwrVLimit, (u16 *)&(*rgmodulemange.ppAcdata)->st_Uc, 0, 0, DEV_AC, AC_V_L, 3, /*Cï¿½ï¿½*/ 1,  /*ï¿½Ðµï¿½  5*/
+        &(*rgmodulemange.ppAcdata)->st_Ia, &(*rgmodulemange.ppsysPara)->gInOverILimit, 0, 0, DEV_AC, AC_I_H, 1, /*Aï¿½ï¿½*/ 1,        /*ï¿½Ðµï¿½  6*/
+        &(*rgmodulemange.ppAcdata)->st_Ib, &(*rgmodulemange.ppsysPara)->gInOverILimit, 0, 0, DEV_AC, AC_I_H, 2, /*Bï¿½ï¿½*/ 1,        /*ï¿½Ðµï¿½  7*/
+        &(*rgmodulemange.ppAcdata)->st_Ic, &(*rgmodulemange.ppsysPara)->gInOverILimit, 0, 0, DEV_AC, AC_I_H, 3, /*Cï¿½ï¿½*/ 1,        /*ï¿½Ðµï¿½  8*/
+        &(*rgmodulemange.ppAcdata)->st_Frq, &(*rgmodulemange.ppsysPara)->gOverFLimit, 0, 0, DEV_AC, AC_F_H, 0, /*   */ 1,         /*ï¿½Ðµï¿½  9*/
+        &(*rgmodulemange.ppsysPara)->gOwrFLimit, &(*rgmodulemange.ppAcdata)->st_Frq, 0, 0, DEV_AC, AC_F_L, 0, /*   */ 1,          /*ï¿½Ðµï¿½ 10*/
         &(*rgmodulemange.ppsysData)->dcvotage, &(*rgmodulemange.ppsysPara)->gOutOverVLimit, 0, 0, DEV_DC, DC_V_H, 0, 0,           /*ÏµÍ³ 11*/
         &(*rgmodulemange.ppsysPara)->gOutOwrVLimit, &(*rgmodulemange.ppsysData)->dcvotage, 0, 0, DEV_DC, DC_V_L, 0, 0,            /*ÏµÍ³ 12*/
         (u16 *)&(*rgmodulemange.ppsysData)->temp, &(*rgmodulemange.ppsysPara)->ghtemp, 0, 0, DEV_DC, BATT_H, 0, 0,                /*ÏµÍ³ 13*/
@@ -102,21 +102,21 @@ void AlarmAndRecord::OnTick()
 #ifdef __AC_INPUT__
     for (u8 i = 0; i < m_ctrlenth; i++) {
         if ((((u32)1 << i) & *m_pwflag) == 0) {
-            if (*(s16 *)m_pWCtrl[i].pscor > *(s16 *)m_pWCtrl[i].pdist) // ½â·¢¸æ¾¯
+            if (*(s16 *)m_pWCtrl[i].pscor > *(s16 *)m_pWCtrl[i].pdist) // ï¿½â·¢ï¿½æ¾¯
             {
-                m_pWCtrl[i]._record.end = 0; // ·Ç¸æ¾¯»Ö¸´
-                addAlarm(i, NULL);           // Ð´ÈëÊµÊ±¸æ¾¯
-                saveAlarmRecord(i, NULL);    // ½«¸æ¾¯Ð´ÈëE2PROM
-                *m_pwflag |= ((u32)1 << i);  // ÉèÖÃ±êÖ¾Î»
+                m_pWCtrl[i]._record.end = 0; // ï¿½Ç¸æ¾¯ï¿½Ö¸ï¿½
+                addAlarm(i, NULL);           // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+                saveAlarmRecord(i, NULL);    // ï¿½ï¿½ï¿½æ¾¯Ð´ï¿½ï¿½E2PROM
+                *m_pwflag |= ((u32)1 << i);  // ï¿½ï¿½ï¿½Ã±ï¿½Ö¾Î»
             }
         } else {
-            if (*(s16 *)m_pWCtrl[i].pscor <= *(s16 *)m_pWCtrl[i].pdist) // ¸æ¾¯»Ö¸´
+            if (*(s16 *)m_pWCtrl[i].pscor <= *(s16 *)m_pWCtrl[i].pdist) // ï¿½æ¾¯ï¿½Ö¸ï¿½
             {
 
-                minusAlarm(i, NULL);         // È¡ÏûÊµÊ±¸æ¾¯
-                *m_pwflag &= ~((u32)1 << i); // È¡Ïû±êÎ»
-                m_pWCtrl[i]._record.end = 1; // ¸æ¾¯»Ö¸´
-                saveAlarmRecord(i, NULL);    // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                minusAlarm(i, NULL);         // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+                *m_pwflag &= ~((u32)1 << i); // È¡ï¿½ï¿½ï¿½ï¿½Î»
+                m_pWCtrl[i]._record.end = 1; // ï¿½æ¾¯ï¿½Ö¸ï¿½
+                saveAlarmRecord(i, NULL);    // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             }
         }
         m_pWCtrl[i]._flag = i;
@@ -125,7 +125,7 @@ void AlarmAndRecord::OnTick()
 
 	for(u8 moduleIndex = 0; moduleIndex < MAX_MODULES; moduleIndex++)
 	{
-        if(switchModule.moduleConfig[moduleIndex].authorized && switchModule.moduleStates[moduleIndex].onlineStatus) //  Æð×âÊÚÈ¨
+        if(switchModule.moduleConfig[moduleIndex].authorized && switchModule.moduleStates[moduleIndex].onlineStatus) //  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¨
         {
             if(switchModule.moduleStates[moduleIndex].statusWord.bits.allOn == 0)
             {
@@ -136,8 +136,8 @@ void AlarmAndRecord::OnTick()
                     ((WarnStruct *)&tmp)->warnType = SWITCHOFF;
                     ((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
 
-                    addAlarm(moduleIndex, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-                    saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                    addAlarm(moduleIndex, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+                    saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                     switchModuleWarning.switchOff |= ((u32)1 << moduleIndex);
                 }
             }
@@ -148,9 +148,9 @@ void AlarmAndRecord::OnTick()
                     ((WarnStruct *)&tmp)->devType  = DEV_SWITCH;
                     ((WarnStruct *)&tmp)->warnType = SWITCHOFF;
                     ((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
-                    minusAlarm(moduleIndex, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+                    minusAlarm(moduleIndex, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
                     ((WarnStruct *)&tmp)->end = 1;
-                    saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                    saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                     switchModuleWarning.switchOff &= (~((u32)1 << moduleIndex));
                 }
             }
@@ -164,14 +164,14 @@ void AlarmAndRecord::OnTick()
 		// 		((WarnStruct *)&tmp)->devType  = DEV_SWITCH;
 		// 		((WarnStruct *)&tmp)->warnType = SWITCHOFF;
 		// 		((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
-		// 		minusAlarm(moduleIndex, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+		// 		minusAlarm(moduleIndex, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
 		// 		((WarnStruct *)&tmp)->end = 1;
-		// 		saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+		// 		saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
 		// 		switchModuleWarning.switchOff &= (~((u32)1 << moduleIndex));
 		// 	}
 		// }
 
-		if (switchModule.moduleStates[moduleIndex].statusWord.bits.alarmState) // ¿ª¹Ø¹ÊÕÏ
+		if (switchModule.moduleStates[moduleIndex].statusWord.bits.alarmState) // ï¿½ï¿½ï¿½Ø¹ï¿½ï¿½ï¿½
 		{
 			if ((((u32)1 << moduleIndex) & switchModuleWarning.switchFault) == 0) {
 				u16 tmp                        = 0;
@@ -180,8 +180,8 @@ void AlarmAndRecord::OnTick()
 				((WarnStruct *)&tmp)->warnType = SWTICH_FAULT;
 				((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
 
-				addAlarm(moduleIndex, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-				saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+				addAlarm(moduleIndex, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+				saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
 				switchModuleWarning.switchFault |= ((u32)1 << moduleIndex);
 			}
 		} else {
@@ -191,14 +191,14 @@ void AlarmAndRecord::OnTick()
 				((WarnStruct *)&tmp)->devType  = DEV_SWITCH;
 				((WarnStruct *)&tmp)->warnType = SWTICH_FAULT;
 				((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
-				minusAlarm(moduleIndex, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+				minusAlarm(moduleIndex, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
 				((WarnStruct *)&tmp)->end = 1;
-				saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+				saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
 				switchModuleWarning.switchFault &= (~((u32)1 << moduleIndex));
 			}
 		}
 
-		if (switchModule.moduleStates[moduleIndex].isCommunicationFailed) // ¿ª¹ØÍ¨ÐÅ¹ÊÕÏ
+		if (switchModule.moduleStates[moduleIndex].isCommunicationFailed) // ï¿½ï¿½ï¿½ï¿½Í¨ï¿½Å¹ï¿½ï¿½ï¿½
 		{
 			if ((((u32)1 << moduleIndex) & switchModuleWarning.switchCommFailed) == 0) {
 				u16 tmp                        = 0;
@@ -207,8 +207,8 @@ void AlarmAndRecord::OnTick()
 				((WarnStruct *)&tmp)->warnType = SWITCH_COMM_FAULT;
 				((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
 
-				addAlarm(moduleIndex, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-				saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+				addAlarm(moduleIndex, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+				saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
 				switchModuleWarning.switchCommFailed |= ((u32)1 << moduleIndex);
 			}
 		} else {
@@ -218,14 +218,14 @@ void AlarmAndRecord::OnTick()
 				((WarnStruct *)&tmp)->devType  = DEV_SWITCH;
 				((WarnStruct *)&tmp)->warnType = SWITCH_COMM_FAULT;
 				((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
-				minusAlarm(moduleIndex, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+				minusAlarm(moduleIndex, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
 				((WarnStruct *)&tmp)->end = 1;
-				saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+				saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
 				switchModuleWarning.switchCommFailed &= (~((u32)1 << moduleIndex));
 			}
 		}
 
-        if (switchModule.moduleStates[moduleIndex].alarmFlags.overcurrentAlarm) // ¿ª¹Ø¹ýÁ÷¸æ¾¯
+        if (switchModule.moduleStates[moduleIndex].alarmFlags.overcurrentAlarm) // ï¿½ï¿½ï¿½Ø¹ï¿½ï¿½ï¿½ï¿½æ¾¯
         {
             if ((((u32)1 << moduleIndex) & switchModuleWarning.switchOverCurrent) == 0)
             {
@@ -235,8 +235,8 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->warnType = SWITCH_OVER_CURRENT;
                 ((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
 
-                addAlarm(moduleIndex, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-                saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                addAlarm(moduleIndex, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+                saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 switchModuleWarning.switchOverCurrent |= ((u32)1 << moduleIndex);
             }
         }
@@ -249,14 +249,14 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->devType  = DEV_SWITCH;
                 ((WarnStruct *)&tmp)->warnType = SWITCH_OVER_CURRENT;
                 ((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
-                minusAlarm(moduleIndex, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+                minusAlarm(moduleIndex, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
                 ((WarnStruct *)&tmp)->end = 1;
-                saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 switchModuleWarning.switchOverCurrent &= (~((u32)1 << moduleIndex));
             }
         }
 
-        if (switchModule.moduleStates[moduleIndex].alarmFlags.overcurrentTrip) // ¹ýÁ÷±£»¤¸æ¾¯
+        if (switchModule.moduleStates[moduleIndex].alarmFlags.overcurrentTrip) // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½æ¾¯
         {
             if ((((u32)1 << moduleIndex) & switchModuleWarning.switchProtect) == 0)
             {
@@ -266,8 +266,8 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->warnType = SWITCH_PROTECT;
                 ((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
 
-                addAlarm(moduleIndex, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-                saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                addAlarm(moduleIndex, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+                saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 switchModuleWarning.switchProtect |= ((u32)1 << moduleIndex);
             }
         }
@@ -280,14 +280,14 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->devType  = DEV_SWITCH;
                 ((WarnStruct *)&tmp)->warnType = SWITCH_PROTECT;
                 ((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
-                minusAlarm(moduleIndex, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+                minusAlarm(moduleIndex, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
                 ((WarnStruct *)&tmp)->end = 1;
-                saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 switchModuleWarning.switchProtect &= (~((u32)1 << moduleIndex));
             }
         }
 
-        if(switchModule.moduleStates[moduleIndex].alarmFlags.shortFault) // ¿ª¹Ø¶ÌÂ·¸æ¾¯
+        if(switchModule.moduleStates[moduleIndex].alarmFlags.shortFault) // ï¿½ï¿½ï¿½Ø¶ï¿½Â·ï¿½æ¾¯
         {
             if ((((u32)1 << moduleIndex) & switchModuleWarning.switchShortFault) == 0)
             {
@@ -297,8 +297,8 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->warnType = SWITCH_SHORT_FAULT;
                 ((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
 
-                addAlarm(moduleIndex, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-                saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                addAlarm(moduleIndex, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+                saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 switchModuleWarning.switchShortFault |= ((u32)1 << moduleIndex);
             }
         }
@@ -311,9 +311,9 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->devType  = DEV_SWITCH;
                 ((WarnStruct *)&tmp)->warnType = SWITCH_SHORT_FAULT;
                 ((WarnStruct *)&tmp)->nb       = moduleIndex + 1;
-                minusAlarm(moduleIndex, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+                minusAlarm(moduleIndex, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
                 ((WarnStruct *)&tmp)->end = 1;
-                saveAlarmRecord(moduleIndex, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                saveAlarmRecord(moduleIndex, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 switchModuleWarning.switchShortFault &= (~((u32)1 << moduleIndex));
             }
         }
@@ -329,8 +329,8 @@ void AlarmAndRecord::OnTick()
 	// 		((WarnStruct *)&tmp)->warnType = POWEROFF;
 	// 		((WarnStruct *)&tmp)->nb       = 0;
 
-	// 		addAlarm(0, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-	// 		saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+	// 		addAlarm(0, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+	// 		saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
 	// 		sensorWarningFlag.sensor_AI1_PowerOff = 1;
 	// 	}
 	// }
@@ -343,13 +343,13 @@ void AlarmAndRecord::OnTick()
 	// 		((WarnStruct *)&tmp)->devType  = SYS_INFO;
 	// 		((WarnStruct *)&tmp)->warnType = POWEROFF;
 	// 		((WarnStruct *)&tmp)->nb       = 0;
-	// 		minusAlarm(0, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+	// 		minusAlarm(0, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
 	// 		((WarnStruct *)&tmp)->end = 1;
-	// 		saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+	// 		saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
 	// 		sensorWarningFlag.sensor_AI1_PowerOff = 0;
 	// 	}
 	// }
-    if(sensorWarning.sensor_AI1_PowerOff) // AI1´«¸ÐÆ÷Í£µç
+    if(sensorWarning.sensor_AI1_PowerOff) // AI1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í£ï¿½ï¿½
     {
         if (sensorWarningFlag.sensor_AI1_PowerOff == 0) {
             u16 tmp                        = 0;
@@ -358,8 +358,8 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = POWEROFF;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            addAlarm(0, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            addAlarm(0, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI1_PowerOff = 1;
         }
     } else {
@@ -370,13 +370,13 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = POWEROFF;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            minusAlarm(0, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+            minusAlarm(0, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
             ((WarnStruct *)&tmp)->end = 1;
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI1_PowerOff = 0;
         }
     }
-    if(sensorWarning.sensor_AI1_Fault) // AI1´«¸ÐÆ÷¹ÊÕÏ
+    if(sensorWarning.sensor_AI1_Fault) // AI1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     {
         if (sensorWarningFlag.sensor_AI1_Fault == 0) {
             u16 tmp                        = 0;
@@ -385,8 +385,8 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = SENSOR_FAULT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            addAlarm(0, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            addAlarm(0, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI1_Fault = 1;
         }
     } else {
@@ -397,14 +397,14 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = SENSOR_FAULT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            minusAlarm(0, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+            minusAlarm(0, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
             ((WarnStruct *)&tmp)->end = 1;
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI1_Fault = 0;
         }
     }
 #ifdef NO_SENSOR_WARNING
-    if (sensorWarning.noSensor_AI1_Or_Fault) // AI1ÎÞ´«¸ÐÆ÷»ò´«¸ÐÆ÷¹ÊÕÏ
+    if (sensorWarning.noSensor_AI1_Or_Fault) // AI1ï¿½Þ´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ò´«¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     {
         if (sensorWarningFlag.noSensor_AI1_Or_Fault == 0) {
             u16 tmp                        = 0;
@@ -413,8 +413,8 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = NO_SENSOR_OR_FUALT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            addAlarm(0, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            addAlarm(0, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.noSensor_AI1_Or_Fault = 1;
         }
     } else {
@@ -425,14 +425,14 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = NO_SENSOR_OR_FUALT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            minusAlarm(0, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+            minusAlarm(0, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
             ((WarnStruct *)&tmp)->end = 1;
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.noSensor_AI1_Or_Fault = 0;
         }
     }
 #endif
-    if (sensorWarning.sensor_AI2_PowerOff) // AI2´«¸ÐÆ÷Í£µç
+    if (sensorWarning.sensor_AI2_PowerOff) // AI2ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í£ï¿½ï¿½
     {
         if (sensorWarningFlag.sensor_AI2_PowerOff == 0) {
             u16 tmp                        = 0;
@@ -441,8 +441,8 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = OIL_1_POWEROFF;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            addAlarm(0, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            addAlarm(0, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI2_PowerOff = 1;
         }
     } else {
@@ -453,13 +453,13 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = OIL_1_POWEROFF;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            minusAlarm(0, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+            minusAlarm(0, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
             ((WarnStruct *)&tmp)->end = 1;
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI2_PowerOff = 0;
         }
     }
-    if (sensorWarning.sensor_AI2_Fault) // AI2´«¸ÐÆ÷¹ÊÕÏ
+    if (sensorWarning.sensor_AI2_Fault) // AI2ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     {
         if (sensorWarningFlag.sensor_AI2_Fault == 0) {
             u16 tmp                        = 0;
@@ -468,8 +468,8 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = OIL_1_FAULT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            addAlarm(0, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            addAlarm(0, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI2_Fault = 1;
         }
     } else {
@@ -480,14 +480,14 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = OIL_1_FAULT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            minusAlarm(0, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+            minusAlarm(0, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
             ((WarnStruct *)&tmp)->end = 1;
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI2_Fault = 0;
         }
     }
 #ifdef NO_SENSOR_WARNING
-    if (sensorWarning.noSensor_AI2_Or_Fault) // AI2ÎÞ´«¸ÐÆ÷»ò´«¸ÐÆ÷¹ÊÕÏ
+    if (sensorWarning.noSensor_AI2_Or_Fault) // AI2ï¿½Þ´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ò´«¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     {
         if (sensorWarningFlag.noSensor_AI2_Or_Fault == 0) {
             u16 tmp                        = 0;
@@ -496,8 +496,8 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = NO_OIL_1_OR_FAULT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            addAlarm(0, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            addAlarm(0, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.noSensor_AI2_Or_Fault = 1;
         }
     } else {
@@ -508,14 +508,14 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = NO_OIL_1_OR_FAULT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            minusAlarm(0, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+            minusAlarm(0, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
             ((WarnStruct *)&tmp)->end = 1;
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.noSensor_AI2_Or_Fault = 0;
         }
     }
 #endif
-    if (sensorWarning.sensor_AI3_PowerOff) // AI3´«¸ÐÆ÷Í£µç
+    if (sensorWarning.sensor_AI3_PowerOff) // AI3ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í£ï¿½ï¿½
     {
         if (sensorWarningFlag.sensor_AI3_PowerOff == 0) {
             u16 tmp                        = 0;
@@ -524,8 +524,8 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = OIL_1_POWEROFF;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            addAlarm(0, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            addAlarm(0, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI3_PowerOff = 1;
         }
     } else {
@@ -536,13 +536,13 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = OIL_1_POWEROFF;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            minusAlarm(0, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+            minusAlarm(0, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
             ((WarnStruct *)&tmp)->end = 1;
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI3_PowerOff = 0;
         }
     }
-    if (sensorWarning.sensor_AI3_Fault) // AI3´«¸ÐÆ÷¹ÊÕÏ
+    if (sensorWarning.sensor_AI3_Fault) // AI3ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     {
         if (sensorWarningFlag.sensor_AI3_Fault == 0) {
             u16 tmp                        = 0;
@@ -551,8 +551,8 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = OIL_2_FAULT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            addAlarm(0, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            addAlarm(0, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI3_Fault = 1;
         }
     } else {
@@ -563,14 +563,14 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = OIL_2_FAULT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            minusAlarm(0, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+            minusAlarm(0, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
             ((WarnStruct *)&tmp)->end = 1;
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.sensor_AI3_Fault = 0;
         }
     }
 #ifdef NO_SENSOR_WARNING
-    if (sensorWarning.noSensor_AI3_Or_Fault) // AI3ÎÞ´«¸ÐÆ÷»ò´«¸ÐÆ÷¹ÊÕÏ
+    if (sensorWarning.noSensor_AI3_Or_Fault) // AI3ï¿½Þ´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ò´«¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     {
         if (sensorWarningFlag.noSensor_AI3_Or_Fault == 0) {
             u16 tmp                        = 0;
@@ -579,8 +579,8 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = NO_OIL_2_OR_FAULT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            addAlarm(0, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            addAlarm(0, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.noSensor_AI3_Or_Fault = 1;
         }
     } else {
@@ -591,17 +591,17 @@ void AlarmAndRecord::OnTick()
             ((WarnStruct *)&tmp)->warnType = NO_OIL_2_OR_FAULT;
             ((WarnStruct *)&tmp)->nb       = 0;
 
-            minusAlarm(0, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+            minusAlarm(0, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
             ((WarnStruct *)&tmp)->end = 1;
-            saveAlarmRecord(0, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+            saveAlarmRecord(0, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
             sensorWarningFlag.noSensor_AI3_Or_Fault = 0;
         }
     }
 #endif
 #ifdef __MODULE__
-    for (u8 i = 0; i < (*m_pmodulemange->ppMInfo)->MoudleMaxCount; i++) // Ä£¿é¸æ¾¯
+    for (u8 i = 0; i < (*m_pmodulemange->ppMInfo)->MoudleMaxCount; i++) // Ä£ï¿½ï¿½æ¾¯
     {
-        if (getModuleCommFault(i)) // Í¨ÐÅ¹ÊÕÏ
+        if (getModuleCommFault(i)) // Í¨ï¿½Å¹ï¿½ï¿½ï¿½
         {
             if ((((u32)1 << i) & m_modulecommfault) == 0) {
                 u16 tmp                        = 0;
@@ -610,8 +610,8 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->warnType = SMR_COM_BK;
                 ((WarnStruct *)&tmp)->nb       = i + 1;
 
-                addAlarm(i, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-                saveAlarmRecord(i, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                addAlarm(i, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+                saveAlarmRecord(i, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 m_modulecommfault |= ((u32)1 << i);
             }
         } else {
@@ -621,14 +621,14 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->devType  = DEV_SMR;
                 ((WarnStruct *)&tmp)->warnType = SMR_COM_BK;
                 ((WarnStruct *)&tmp)->nb       = i + 1;
-                minusAlarm(i, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+                minusAlarm(i, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
                 ((WarnStruct *)&tmp)->end = 1;
-                saveAlarmRecord(i, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                saveAlarmRecord(i, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 m_modulecommfault &= (~((u32)1 << i));
             }
         }
 
-        if (getModuleFault(i)) // Ä£¿é¹ÊÕÏ
+        if (getModuleFault(i)) // Ä£ï¿½ï¿½ï¿½ï¿½ï¿½
         {
             if ((((u32)1 << i) & m_modulefault) == 0) {
                 u16 tmp                        = 0;
@@ -637,8 +637,8 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->warnType = SMR_FAULT;
                 ((WarnStruct *)&tmp)->nb       = i + 1;
 
-                addAlarm(i, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-                saveAlarmRecord(i, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                addAlarm(i, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+                saveAlarmRecord(i, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 m_modulefault |= ((u32)1 << i);
             }
         } else {
@@ -648,16 +648,16 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->devType  = DEV_SMR;
                 ((WarnStruct *)&tmp)->warnType = SMR_FAULT;
                 ((WarnStruct *)&tmp)->nb       = i + 1;
-                minusAlarm(i, &tmp); // È¡ÏûÊµÊ±¸æ¾¯
+                minusAlarm(i, &tmp); // È¡ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
                 ((WarnStruct *)&tmp)->end = 1;
-                saveAlarmRecord(i, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                saveAlarmRecord(i, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 m_modulefault &= (~((u32)1 << i));
             }
         }
     }
 #endif
     u8 tmpInputAlarm[3][2] = {{DEV_DC, BATT_FUS}, {DEV_DC, LOAD_FUS}, {DEV_SYS, DOOR}};
-    for (u8 i = 0; i < 3; i++) // DIÊäÈë¸æ¾¯
+    for (u8 i = 0; i < 3; i++) // DIï¿½ï¿½ï¿½ï¿½æ¾¯
     {
         if(i != 2)
         {
@@ -671,8 +671,8 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->warnType = tmpInputAlarm[i][1];
                 ((WarnStruct *)&tmp)->nb       = 0;
 
-                addAlarm(i, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-                saveAlarmRecord(i, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                addAlarm(i, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+                saveAlarmRecord(i, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 m_inputalarm |= ((u16)1 << i);
             }
         } else {
@@ -683,53 +683,53 @@ void AlarmAndRecord::OnTick()
                 ((WarnStruct *)&tmp)->warnType = tmpInputAlarm[i][1];
                 ((WarnStruct *)&tmp)->nb       = 0;
 
-                minusAlarm(i, &tmp); // Ð´ÈëÊµÊ±¸æ¾¯
+                minusAlarm(i, &tmp); // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
                 ((WarnStruct *)&tmp)->end = 1;
-                saveAlarmRecord(i, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
+                saveAlarmRecord(i, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
                 m_inputalarm &= (~((u16)1 << i));
             }
         }
     }
 
-    for (u8 i = 0; i < 7; i++) // DOÊä³ö¸æ¾¯
-    {
-        if (getOutputCtrl(i)) {
-            if ((((u16)1 << i) & m_outputctrl) == 0) {
-                u16 tmp = 0;
-                u8 tmp2;
-                tmp2 = LOAD_DOWN;
-                if (i == 0) tmp2 = BATT_DOWN;
-                ((WarnStruct *)&tmp)->end      = 0;
-                ((WarnStruct *)&tmp)->devType  = DEV_DC;
-                ((WarnStruct *)&tmp)->warnType = tmp2;
-                ((WarnStruct *)&tmp)->nb       = i;
-                if (i > 0)
-                    ((WarnStruct *)&tmp)->inputType = 2;
+    // for (u8 i = 0; i < 7; i++) // DOï¿½ï¿½ï¿½ï¿½æ¾¯
+    // {
+    //     if (getOutputCtrl(i)) {
+    //         if ((((u16)1 << i) & m_outputctrl) == 0) {
+    //             u16 tmp = 0;
+    //             u8 tmp2;
+    //             tmp2 = LOAD_DOWN;
+    //             if (i == 0) tmp2 = BATT_DOWN;
+    //             ((WarnStruct *)&tmp)->end      = 0;
+    //             ((WarnStruct *)&tmp)->devType  = DEV_DC;
+    //             ((WarnStruct *)&tmp)->warnType = tmp2;
+    //             ((WarnStruct *)&tmp)->nb       = i;
+    //             if (i > 0)
+    //                 ((WarnStruct *)&tmp)->inputType = 2;
 
-                addAlarm(i, &tmp);        // Ð´ÈëÊµÊ±¸æ¾¯
-                saveAlarmRecord(i, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
-                m_outputctrl |= ((u16)1 << i);
-            }
-        } else {
-            if ((((u16)1 << i) & m_outputctrl) != 0) {
-                u16 tmp = 0;
-                u8 tmp2;
-                tmp2 = LOAD_DOWN;
-                if (i == 0) tmp2 = BATT_DOWN;
-                ((WarnStruct *)&tmp)->end      = 0;
-                ((WarnStruct *)&tmp)->devType  = DEV_DC;
-                ((WarnStruct *)&tmp)->warnType = tmp2;
-                ((WarnStruct *)&tmp)->nb       = i;
-                if (i > 0)
-                    ((WarnStruct *)&tmp)->inputType = 2;
+    //             addAlarm(i, &tmp);        // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+    //             saveAlarmRecord(i, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
+    //             m_outputctrl |= ((u16)1 << i);
+    //         }
+    //     } else {
+    //         if ((((u16)1 << i) & m_outputctrl) != 0) {
+    //             u16 tmp = 0;
+    //             u8 tmp2;
+    //             tmp2 = LOAD_DOWN;
+    //             if (i == 0) tmp2 = BATT_DOWN;
+    //             ((WarnStruct *)&tmp)->end      = 0;
+    //             ((WarnStruct *)&tmp)->devType  = DEV_DC;
+    //             ((WarnStruct *)&tmp)->warnType = tmp2;
+    //             ((WarnStruct *)&tmp)->nb       = i;
+    //             if (i > 0)
+    //                 ((WarnStruct *)&tmp)->inputType = 2;
 
-                minusAlarm(i, &tmp); // Ð´ÈëÊµÊ±¸æ¾¯
-                ((WarnStruct *)&tmp)->end = 1;
-                saveAlarmRecord(i, &tmp); // ½«¸æ¾¯»Ö¸´Ð´ÈëE2PROM
-                m_outputctrl &= (~((u16)1 << i));
-            }
-        }
-    }
+    //             minusAlarm(i, &tmp); // Ð´ï¿½ï¿½ÊµÊ±ï¿½æ¾¯
+    //             ((WarnStruct *)&tmp)->end = 1;
+    //             saveAlarmRecord(i, &tmp); // ï¿½ï¿½ï¿½æ¾¯ï¿½Ö¸ï¿½Ð´ï¿½ï¿½E2PROM
+    //             m_outputctrl &= (~((u16)1 << i));
+    //         }
+    //     }
+    // }
 
     if ((m_outputctrl != outputctrl) || (m_inputalarm != inputalarm) ||
         (m_modulefault != modulefault) || (m_modulecommfault != modulecommfault) ||
@@ -836,7 +836,7 @@ void AlarmAndRecord::minusAlarm(u8 n, u16 *palraminfo)
         }
     }
 
-    if (i == m_tableLen[0]) return; // ÎÞ¸æ¾¯¿ÉÏû³ý
+    if (i == m_tableLen[0]) return; // ï¿½Þ¸æ¾¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
     for (; i < m_tableLen[0]; i++) {
         m_palramtable[i] = m_palramtable[i + 1];
@@ -852,10 +852,10 @@ void AlarmAndRecord::saveAlarmRecord(u8 n, u16 *palraminfo)
 {
     u8 utmp[8];
 
-    *(uTIME *)utmp = gTimer; // È¡µÃÊ±¼ä
+    *(uTIME *)utmp = gTimer; // È¡ï¿½ï¿½Ê±ï¿½ï¿½
 
     if (palraminfo == NULL)
-        *((WarnStruct *)&utmp[6]) = m_pWCtrl[n]._record; // Ð´Èë¸æÊý¾Ý
+        *((WarnStruct *)&utmp[6]) = m_pWCtrl[n]._record; // Ð´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     else {
         *((WarnStruct *)&utmp[6]) = *((WarnStruct *)palraminfo);
     }
