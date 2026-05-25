@@ -1,0 +1,66 @@
+# --- Keil 构建输出文件 ---
+# 忽略编译中间文件
+*.o
+*.obj
+*.d
+*.crf
+*.lnp
+*.lst
+*.map
+*.dep
+*.axf
+*.htm
+
+# 忽略调试/发布目录
+/Debug/
+/Release/
+/Obj/
+
+# 忽略生成的二进制文件
+*.hex
+*.bin
+*.elf
+
+# --- Keil IDE 临时文件 ---
+# 用户配置临时文件（不同开发者独立）
+*.uvguix.*
+*.uvoptx
+*.uvprojx.user
+
+# 工程备份文件
+*.bak
+*.uvprojx.bak
+*.uvoptx.bak
+
+# --- 其他通用忽略项 ---
+# 系统临时文件
+*.~*
+Thumbs.db
+.DS_Store
+
+# 版本控制目录（如 SVN、VS Code）
+.svn/
+.vscode/
+
+# --- 手动配置忽略文件 ---
+lib/
+src/
+include/
+FreeRTOS/
+Internet/
+RTE/
+inc/
+Objects/
+.eide/
+DebugConfig/
+
+# --- 单个忽略文件 ---
+.clang-format
+.eide.usr.ctx.json
+H5270_CPP_freeRTOS.code-workspace
+H52C0RTOS.uvprojx
+*.txt
+JLinkSettings.ini
+user.rar
+lib.rar
+*.xlsx
