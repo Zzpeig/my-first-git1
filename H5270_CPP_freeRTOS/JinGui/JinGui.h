@@ -16,7 +16,7 @@
     ((index) * sizeof(SchedulePeriod) + \
     offsetof(SchedulePeriod, member))
 
-#define QUEUE_LEN 10
+#define QUEUE_LEN 15
 
 #define MAX_MODULES 25
 #define MAX_SLOT_NUM 25
