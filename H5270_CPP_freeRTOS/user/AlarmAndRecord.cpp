@@ -58,7 +58,7 @@ void AlarmAndRecord::Init(ModuleManage &rgmodulemange)
 
     static WarnCtrl gWarnCtrlList[] = {
         // ��һ�Ƚ�ֵ���ڵڶ��Ƚ�ֵʱ�������澯����
-        //  ��һ�Ƚ�ֵ                                                            �ڶ��Ƚ�ֵ               ���  �澯״̬  �豸����    �澯����   �澯��         ��������
+        //  ��һ�Ƚ�ֵ                                                            �ڶ��Ƚ�ֵ               ���?  �澯״̬  �豸����    �澯����   �澯��         ��������
         (u16 *)&(*rgmodulemange.ppAcdata)->st_Ua, &(*rgmodulemange.ppsysPara)->gInOverVLimit, 0, 0, DEV_AC, AC_V_H, 1, /*A��*/ 1, /*�е�  0*/
         (u16 *)&(*rgmodulemange.ppAcdata)->st_Ub, &(*rgmodulemange.ppsysPara)->gInOverVLimit, 0, 0, DEV_AC, AC_V_H, 2, /*B��*/ 1, /*�е�  1*/
         (u16 *)&(*rgmodulemange.ppAcdata)->st_Uc, &(*rgmodulemange.ppsysPara)->gInOverVLimit, 0, 0, DEV_AC, AC_V_H, 3, /*C��*/ 1, /*�е�  2*/
@@ -599,7 +599,7 @@ void AlarmAndRecord::OnTick()
     }
 #endif
 #ifdef __MODULE__
-    for (u8 i = 0; i < (*m_pmodulemange->ppMInfo)->MoudleMaxCount; i++) // ģ��澯
+    for (u8 i = 0; i < (*m_pmodulemange->ppMInfo)->MoudleMaxCount; i++) // ģ���?
     {
         if (getModuleCommFault(i)) // ͨ�Ź���
         {
@@ -628,7 +628,7 @@ void AlarmAndRecord::OnTick()
             }
         }
 
-        if (getModuleFault(i)) // ģ�����
+        if (getModuleFault(i)) // ģ�����?
         {
             if ((((u32)1 << i) & m_modulefault) == 0) {
                 u16 tmp                        = 0;
@@ -657,41 +657,41 @@ void AlarmAndRecord::OnTick()
     }
 #endif
     u8 tmpInputAlarm[3][2] = {{DEV_DC, BATT_FUS}, {DEV_DC, LOAD_FUS}, {DEV_SYS, DOOR}};
-    for (u8 i = 0; i < 3; i++) // DI����澯
-    {
-        if(i != 2)
-        {
-            continue;
-        }
-        if (getInputAlarm(i, 1)) {
-            if ((((u16)1 << i) & m_inputalarm) == 0) {
-                u16 tmp                        = 0;
-                ((WarnStruct *)&tmp)->end      = 0;
-                ((WarnStruct *)&tmp)->devType  = tmpInputAlarm[i][0];
-                ((WarnStruct *)&tmp)->warnType = tmpInputAlarm[i][1];
-                ((WarnStruct *)&tmp)->nb       = 0;
+    // for (u8 i = 0; i < 3; i++) // DI����澯
+    // {
+    //     if(i != 2)
+    //     {
+    //         continue;
+    //     }
+    //     if (getInputAlarm(i, 1)) {
+    //         if ((((u16)1 << i) & m_inputalarm) == 0) {
+    //             u16 tmp                        = 0;
+    //             ((WarnStruct *)&tmp)->end      = 0;
+    //             ((WarnStruct *)&tmp)->devType  = tmpInputAlarm[i][0];
+    //             ((WarnStruct *)&tmp)->warnType = tmpInputAlarm[i][1];
+    //             ((WarnStruct *)&tmp)->nb       = 0;
 
-                addAlarm(i, &tmp);        // д��ʵʱ�澯
-                saveAlarmRecord(i, &tmp); // ���澯�ָ�д��E2PROM
-                m_inputalarm |= ((u16)1 << i);
-            }
-        } else {
-            if ((((u16)1 << i) & m_inputalarm) != 0) {
-                u16 tmp                        = 0;
-                ((WarnStruct *)&tmp)->end      = 0;
-                ((WarnStruct *)&tmp)->devType  = tmpInputAlarm[i][0];
-                ((WarnStruct *)&tmp)->warnType = tmpInputAlarm[i][1];
-                ((WarnStruct *)&tmp)->nb       = 0;
+    //             addAlarm(i, &tmp);        // д��ʵʱ�澯
+    //             saveAlarmRecord(i, &tmp); // ���澯�ָ�д��E2PROM
+    //             m_inputalarm |= ((u16)1 << i);
+    //         }
+    //     } else {
+    //         if ((((u16)1 << i) & m_inputalarm) != 0) {
+    //             u16 tmp                        = 0;
+    //             ((WarnStruct *)&tmp)->end      = 0;
+    //             ((WarnStruct *)&tmp)->devType  = tmpInputAlarm[i][0];
+    //             ((WarnStruct *)&tmp)->warnType = tmpInputAlarm[i][1];
+    //             ((WarnStruct *)&tmp)->nb       = 0;
 
-                minusAlarm(i, &tmp); // д��ʵʱ�澯
-                ((WarnStruct *)&tmp)->end = 1;
-                saveAlarmRecord(i, &tmp); // ���澯�ָ�д��E2PROM
-                m_inputalarm &= (~((u16)1 << i));
-            }
-        }
-    }
+    //             minusAlarm(i, &tmp); // д��ʵʱ�澯
+    //             ((WarnStruct *)&tmp)->end = 1;
+    //             saveAlarmRecord(i, &tmp); // ���澯�ָ�д��E2PROM
+    //             m_inputalarm &= (~((u16)1 << i));
+    //         }
+    //     }
+    // }
 
-    // for (u8 i = 0; i < 7; i++) // DO����澯
+    // for (u8 i = 0; i < 7; i++) // DO�����?
     // {
     //     if (getOutputCtrl(i)) {
     //         if ((((u16)1 << i) & m_outputctrl) == 0) {
@@ -855,7 +855,7 @@ void AlarmAndRecord::saveAlarmRecord(u8 n, u16 *palraminfo)
     *(uTIME *)utmp = gTimer; // ȡ��ʱ��
 
     if (palraminfo == NULL)
-        *((WarnStruct *)&utmp[6]) = m_pWCtrl[n]._record; // д�������
+        *((WarnStruct *)&utmp[6]) = m_pWCtrl[n]._record; // д�������?
     else {
         *((WarnStruct *)&utmp[6]) = *((WarnStruct *)palraminfo);
     }
