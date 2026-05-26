@@ -7,7 +7,7 @@ extern QueueHandle_t xQueue; // 队列句柄，用于发送控制指令
 
 // 定义常量
 #define VOLTAGE_THRESHOLD 100  // 停电电压阈值
-#define MAX_RETRY_COUNT 3      // 最大重试次数
+#define MAX_RETRY_COUNT 5      // 最大重试次数
 #define OVERCURRENT_DURATION 5000  // 过流持续时间阈值(ms)
 #define TEMPERATURE_THRESHOLD 80   // 温度阈值(℃)
 
