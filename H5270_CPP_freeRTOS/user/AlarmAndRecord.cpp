@@ -657,39 +657,39 @@ void AlarmAndRecord::OnTick()
     }
 #endif
     u8 tmpInputAlarm[3][2] = {{DEV_DC, BATT_FUS}, {DEV_DC, LOAD_FUS}, {DEV_SYS, DOOR}};
-    for (u8 i = 0; i < 3; i++) // DI输入告警
-    {
-        if(i != 2)
-        {
-            continue;
-        }
-        if (getInputAlarm(i, 1)) {
-            if ((((u16)1 << i) & m_inputalarm) == 0) {
-                u16 tmp                        = 0;
-                ((WarnStruct *)&tmp)->end      = 0;
-                ((WarnStruct *)&tmp)->devType  = tmpInputAlarm[i][0];
-                ((WarnStruct *)&tmp)->warnType = tmpInputAlarm[i][1];
-                ((WarnStruct *)&tmp)->nb       = 0;
+    // for (u8 i = 0; i < 3; i++) // DI输入告警
+    // {
+    //     if(i != 2)
+    //     {
+    //         continue;
+    //     }
+    //     if (getInputAlarm(i, 1)) {
+    //         if ((((u16)1 << i) & m_inputalarm) == 0) {
+    //             u16 tmp                        = 0;
+    //             ((WarnStruct *)&tmp)->end      = 0;
+    //             ((WarnStruct *)&tmp)->devType  = tmpInputAlarm[i][0];
+    //             ((WarnStruct *)&tmp)->warnType = tmpInputAlarm[i][1];
+    //             ((WarnStruct *)&tmp)->nb       = 0;
 
-                addAlarm(i, &tmp);        // 写入实时告警
-                saveAlarmRecord(i, &tmp); // 将告警恢复写入E2PROM
-                m_inputalarm |= ((u16)1 << i);
-            }
-        } else {
-            if ((((u16)1 << i) & m_inputalarm) != 0) {
-                u16 tmp                        = 0;
-                ((WarnStruct *)&tmp)->end      = 0;
-                ((WarnStruct *)&tmp)->devType  = tmpInputAlarm[i][0];
-                ((WarnStruct *)&tmp)->warnType = tmpInputAlarm[i][1];
-                ((WarnStruct *)&tmp)->nb       = 0;
+    //             addAlarm(i, &tmp);        // 写入实时告警
+    //             saveAlarmRecord(i, &tmp); // 将告警恢复写入E2PROM
+    //             m_inputalarm |= ((u16)1 << i);
+    //         }
+    //     } else {
+    //         if ((((u16)1 << i) & m_inputalarm) != 0) {
+    //             u16 tmp                        = 0;
+    //             ((WarnStruct *)&tmp)->end      = 0;
+    //             ((WarnStruct *)&tmp)->devType  = tmpInputAlarm[i][0];
+    //             ((WarnStruct *)&tmp)->warnType = tmpInputAlarm[i][1];
+    //             ((WarnStruct *)&tmp)->nb       = 0;
 
-                minusAlarm(i, &tmp); // 写入实时告警
-                ((WarnStruct *)&tmp)->end = 1;
-                saveAlarmRecord(i, &tmp); // 将告警恢复写入E2PROM
-                m_inputalarm &= (~((u16)1 << i));
-            }
-        }
-    }
+    //             minusAlarm(i, &tmp); // 写入实时告警
+    //             ((WarnStruct *)&tmp)->end = 1;
+    //             saveAlarmRecord(i, &tmp); // 将告警恢复写入E2PROM
+    //             m_inputalarm &= (~((u16)1 << i));
+    //         }
+    //     }
+    // }
 
     for (u8 i = 0; i < 7; i++) // DO输出告警
     {
